@@ -1,0 +1,2 @@
+PyYAML>=6.0   # reads spec.yaml
+pytest>=8.0   # runs the tests

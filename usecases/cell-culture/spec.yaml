@@ -1,0 +1,24 @@
+# Fictional schedule: growth of a standard, non-infectious cell line in two media.
+# Scheduling only. This is not a laboratory protocol.
+# null = UNRESOLVED: the owner has not decided. See DECISIONS.md.
+name: cell-culture
+start_weekday: null
+
+resources:            # ASSUMPTION: one of each
+  Researcher: 1
+  Technician: 1
+  Incubator: 1
+
+tasks:                # ASSUMPTION: durations are drafts
+  - {id: 1, name: Write the plan, duration: 1, predecessors: [], resource: Researcher}
+  - {id: 2, name: Order supplies, duration: 3, predecessors: [1], resource: Technician}
+  - {id: 3, name: Prepare analysis template, duration: 2, predecessors: [1], resource: Researcher}
+  - {id: 4, name: Prepare media, duration: 1, predecessors: [2], resource: Technician}
+  - {id: 5, name: Thaw cells, duration: 1, predecessors: [4], resource: Technician}
+  - {id: 6, name: Recovery growth, duration: 3, predecessors: [5], resource: Incubator, max_wait_after: null}
+  - {id: 7, name: Expand cells, duration: 1, predecessors: [6], resource: Technician}
+  - {id: 8, name: Check cell quality, duration: 1, predecessors: [7], resource: Researcher}
+  - {id: 9, name: Second growth, duration: 3, predecessors: [7], resource: Incubator, max_wait_after: null}
+  - {id: 10, name: Seed plates, duration: 1, predecessors: [8, 9], resource: Technician}
+  - {id: 11, name: Growth in both media, duration: 3, predecessors: [10], resource: Incubator, max_wait_after: null}
+  - {id: 12, name: Image and analyse, duration: 2, predecessors: [3, 11], resource: Researcher}
